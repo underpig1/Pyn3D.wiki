@@ -104,5 +104,5 @@ cam.bbox = [(-0.5, -0.5, -0.5), (0.5, -0.5, -0.5), (0.5, 0.5, -0.5), (-0.5, 0.5,
 cam.checkCollisions(cube)
 ```
 
-<a name = "start"></a>
-## Getting Started
+<a name = "objects"></a>
+## Objects
