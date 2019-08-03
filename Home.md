@@ -106,3 +106,13 @@ cam.checkCollisions(cube)
 
 <a name = "objects"></a>
 ## Objects
+Objects are empty 3D objects which can be used for displaying visuals.
+```Python
+Object(pos, size, material, parent, physic)
+```
+###### Position:
+ * Vector3 tuple
+ * The position of the objects
+```Python
+Objects(pos = (0, 0, -5))
+```
