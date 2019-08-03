@@ -21,13 +21,15 @@
       * [Image Textures](#imagetextures)
       * [Map Textures](#maptextures)
    * [Using Materials](#usingmaterials)
+   * [Change Color](#changecolor)
 * [UI](#ui)
-   * [UI Polygon](#uip)
+   * [UI Polygons](#uip)
    * [UI Text](#uit)
    * [Hover](#hover)
 * [Physics](#physicsworld)
    * [Physics World](#physicsworld)
    * [Physics](#physics)
+   * [Collisions and Colliders](#collisions)
 * [Mesh Tools](#meshtools)
 * [Particle Systems](#particles)
 * [Pyn Meshes](#pynmeshes)
@@ -369,4 +371,125 @@ Materials can be assigned though meshes' material variable.
 ```Python
 myMaterial = Material(color = (0, 10, 0), emmision = 10)
 Object(material = myMaterial)
+```
+
+<a name = "changecolor"></a>
+## Change Color
+The `changeColor()` function brightens or darkens a color.
+```Python
+changeColor(rgb, scale)
+```
+###### RGB:
+ * RBG float
+ * The color of the UI object
+```Python
+changeColor(rgb = (100, 100, 100))
+```
+###### Scale:
+ * Integer
+ * Amount to darken or lighten
+```Python
+changeColor(scale = 10)
+```
+
+<a name = "ui"></a>
+## UI
+UI objects are displayed on top of the graphics for 2D menus, buttons, and more.
+```Python
+UI(pos)
+```
+###### Position:
+ * Vector2 tuple
+ * The position of the UI object
+```Python
+UI(pos = (0, 0))
+```
+###### Move:
+ * X, Y, Z floats
+ * Moves the UI object
+```Python
+ui.move(10, 10, 10)
+```
+
+<a name = "uip"></a>
+## UI Polygons
+UI Polygons are 2D UI polygons.
+```Python
+UIPolygon(pos, color, points)
+```
+###### Position:
+ * Vector2 tuple
+ * The position of the UI object
+```Python
+UIPolygon(pos = (0, 0))
+```
+###### Color:
+ * RBG float
+ * The color of the UI object
+```Python
+UIPolygon(color = (0, 0, 0))
+```
+###### Points:
+ * List of Vector3 tuples
+ * The points of the UI object
+```Python
+UIPolygon(points = [(0, 0, 0), (10, 10, 10), (0, 10, 0), (0, 0, 0)])
+```
+
+<a name = "uit"></a>
+## UI Text
+UI Text objects are 2D UI text displays.
+```Python
+UIText(pos, color, text, font, size)
+```
+###### Position:
+ * Vector2 tuple
+ * The position of the UI object
+```Python
+UIText(pos = (0, 0))
+```
+###### Color:
+ * RBG float
+ * The color of the UI object
+```Python
+UIText(color = (0, 0, 0))
+```
+###### Text:
+ * String
+ * The text of the UI object
+```Python
+UIText(text = "WELCOME")
+```
+###### Font:
+ * String
+ * The font name of the UI object
+```Python
+UIText(font = "Sans Serif")
+```
+###### Size:
+ * Integer
+ * The font size of the UI object
+```Python
+UIText(size = 10)
+```
+
+<a name = "hover"></a>
+## Hover
+UI objects have a hover bool variable, which determines if the mouse is over the UI object, for buttons and menus.
+```Python
+ui.hover
+```
+Example:
+```Python
+ui = UIPolygon(pos = (100, 100), color = (100, 100, 100))
+if ui.hover:
+     ui.color = changeColor(ui.color, 10)
+     # if hovered, the button brightens
+```
+
+<a name = "physicsworld"></a>
+## Physics World
+Physics Worlds are needed for object physics, as they determine the physics of the world
+```Python
+PhysicsWorld(gravity, force)
 ```
