@@ -748,4 +748,4 @@ download(name, obj)
 
 ## Congratulations!
 #### You made it to the end of the documentation!
-###### [Now go try it yourself](https://github.com/underpig1/Pyn3D) or try a [project!]()
+###### [Now go try it yourself](https://github.com/underpig1/Pyn3D) or try a [project!](https://github.com/underpig1/Pyn3D/wiki/Project-Starting-Guide)
