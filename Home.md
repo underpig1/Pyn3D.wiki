@@ -13,7 +13,7 @@ Pyn                                                                             
 * [Camera](#camera)
 * [Meshes](#objects)
    * [Objects](#objects)
-   * [Meshes](#cubes)
+   * [Meshes](#meshes)
    * [Polygons](#polygons)
    * [Custom Meshes](#customs)
 ***
@@ -53,6 +53,45 @@ Cube(pos = (0, 0, 0))
 while True:
     window(cam)
     # updates the window
+```
+
+<a name = "init"></a>
+## Init
+Starting with Pyn needs the init script to create a window.
+```Python
+init(width, height)
+```
+The width and height properties determine the window's width and height. The default width and height is 400 by 400.
+
+<a name = "mouse"></a>
+## Mouse
+The Mouse object is needed to determine the properties and position of the mouse or cursor.
+```Python
+Mouse(pos, visible, lock, cursor)
+```
+###### Position:
+ * Vector2 tuple
+ * The starting position of the cursor
+```Python
+Mouse(pos = (0, 0))
+```
+###### Visible:
+ * 0 or 1 integer
+ * Visibility of the cursor
+```Python
+Mouse(visible = 0)
+```
+###### Lock:
+ * 0 or 1 integer
+ * Locks cursor to window
+```Python
+Mouse(lock = 1)
+```
+###### Cursor:
+ * Pygame cursor
+ * Cursor display
+```Python
+Mouse(cursor = pygame.cursors.arrow)
 ```
 
 <a name = "camera"></a>
@@ -112,7 +151,97 @@ Object(pos, size, material, parent, physic)
 ```
 ###### Position:
  * Vector3 tuple
- * The position of the objects
+ * The position of the object
 ```Python
 Objects(pos = (0, 0, -5))
 ```
+###### Size:
+ * Float
+ * The size of the object
+```Python
+Objects(size = 5)
+```
+###### Material:
+ * Material object index
+ * The size of the object
+```Python
+Objects(material = 0)
+```
+###### Parent:
+ * Parent object
+ * The parent of the object
+```Python
+Objects(parent = cam)
+```
+###### Physic:
+ * Physic list
+ * The physics properties of the object
+```Python
+Objects(physics = ["softbody", "gravity", "collider"])
+```
+###### Check Collisions:
+ * Object
+ * Checks collisions with other object
+```Python
+object.checkCollisions(cube)
+```
+###### Rotate:
+ * X, Y, Z floats
+ * Rotates object
+```Python
+object.rotate((10, 10, 10))
+```
+###### Move:
+ * X, Y, Z floats
+ * Moves object
+```Python
+object.move(0, 10, 0)
+```
+###### Place:
+ * X, Y, Z floats
+ * Places object
+```Python
+object.place(0, 0, 10)
+```
+###### Scale:
+ * X, Y, Z floats
+ * Scales object
+```Python
+object.scale(10, 0, 0)
+```
+
+<a name = "meshes"></a>
+## Meshes
+Meshes are pre-built meshes which come with Pyn and already-made coordinates.
+
+Some pre-made meshes:
+```Python
+Cube()
+Plane()
+Point()
+Line()
+Circle()
+```
+
+<a name = "polygons"></a>
+## Polygons
+Polygons are 3D buildable objects based on Vector3D tuple X, Y, Z coordinates.
+
+Example:
+```Python
+Polygon(args = [(0, 0, 0), (10, 10, 10), (0, 10, 0), (0, 0, 0)])
+# creates a polygon mesh face based on X, Y, Z coordinates
+```
+
+<a name = "customs"></a>
+## Custom Meshes
+Custom Meshes are buildable 3D meshes based on vertices, faces, and default face colors.
+
+Example
+```Python
+class MyMesh(Object):
+     vertices = [(-4, -1, -1), (1, -1, -1), (1, 1, -1), (-3, 1, -1), (-4, -1, 1), (1, -1, 1), (1, 1, 1), (-3, 1, 1)]
+     faces = [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (0, 3, 7, 4), (1, 2, 6, 5)]
+     colors = [(100, 0, 0), (50, 50, 10), (100, 50, 50), (50, 100, 50), (50, 100, 100), (50, 50, 100), (50, 10, 100), (50, 100, 100), (50, 100, 10), (10, 50, 100)]
+```
+Custom Meshes must be an instance of the Object class.
