@@ -4,16 +4,34 @@
 #### Contents
 * [Introduction](#intro)
    * [Getting Started](#start)
-* [Init](#init)
-* [Mouse](#mouse)
-* [Window](#window)
-* [Camera](#camera)
+* [Windows](#init)
+   * [Init](#init)
+   * [Mouse](#mouse)
+   * [Window](#window)
+   * [Camera](#camera)
 * [Meshes](#objects)
    * [Objects](#objects)
    * [Meshes](#meshes)
    * [Polygons](#polygons)
    * [Custom Meshes](#customs)
-* [Light](#light)
+* [Lights](#lights)
+* [Materials](#materials)
+   * [Materials](#materials)
+   * [Texturing](#texturing)
+      * [Image Textures](#imagetextures)
+      * [Map Textures](#maptextures)
+   * [Using Materials](#usingmaterials)
+* [UI](#ui)
+   * [UI Polygon](#uip)
+   * [UI Text](#uit)
+   * [Hover](#hover)
+* [Physics](#physicsworld)
+   * [Physics World](#physicsworld)
+   * [Physics](#physics)
+* [Mesh Tools](#meshtools)
+* [Particle Systems](#particles)
+* [Pyn Meshes](#pynmeshes)
+   * [Open and Download](#opendownload)
 ***
 
 <a name = "intro"></a>
@@ -177,31 +195,31 @@ Object(pos, size, material, parent, physic)
  * Vector3 tuple
  * The position of the object
 ```Python
-Objects(pos = (0, 0, -5))
+Object(pos = (0, 0, -5))
 ```
 ###### Size:
  * Float
  * The size of the object
 ```Python
-Objects(size = 5)
+Object(size = 5)
 ```
 ###### Material:
  * Material object index
  * The size of the object
 ```Python
-Objects(material = 0)
+Object(material = 0)
 ```
 ###### Parent:
  * Parent object
  * The parent of the object
 ```Python
-Objects(parent = cam)
+Object(parent = cam)
 ```
 ###### Physic:
  * Physic list
  * The physics properties of the object
 ```Python
-Objects(physics = ["softbody", "gravity", "collider"])
+Object(physics = ["softbody", "gravity", "collider"])
 ```
 ###### Check Collisions:
  * Object
@@ -269,3 +287,86 @@ class MyMesh(Object):
      colors = [(100, 0, 0), (50, 50, 10), (100, 50, 50), (50, 100, 50), (50, 100, 100), (50, 50, 100), (50, 10, 100), (50, 100, 100), (50, 100, 10), (10, 50, 100)]
 ```
 Custom Meshes must be an instance of the Object class.
+
+<a name = "lights"></a>
+## Lights
+Lights are needed for lighting effects.
+```Python
+Light(pos, strength)
+```
+Lights can cause changes in color and brightness for objects, as well as the window background color.
+###### Position:
+ * Vector3 tuple
+ * The position of the object
+```Python
+Light(pos = (0, 0, 0))
+```
+###### Strength:
+ * Integer
+ * The strength of the light
+```Python
+Light(strength = 10)
+```
+
+<a name = "materials"></a>
+## Materials
+Materials are objects for materializing meshes.
+```Python
+Material(color, emmission)
+```
+Materials can then be assigned to meshes.
+###### Color:
+ * RBG float
+ * The color of the material
+```Python
+Light(color = (0, 0, 0))
+```
+###### Emmision:
+ * Integer
+ * The emission factor of the material
+```Python
+Light(emmission = 1)
+```
+
+<a name = "texturing"></a>
+## Texturing
+Texturing is a method of assigning an image or pixel map texture to the mesh using materials. Textures are texture objects for texturing meshes.
+```Python
+Texture()
+```
+Textures can be created using pixel maps or images, and must be assigned to the object by colors, each pixel being assigned a certain color. Mesh Tools are required for pixelating the mesh to add the pixel map to the mesh.
+
+<a name = "imagetextures"></a>
+## Image Textures
+Image Textures are texture objects for texturing meshes using images.
+```Python
+Texture(path)
+```
+###### Path:
+ * String
+ * The path of the image
+```Python
+Texture(path = "myImage.png")
+```
+
+<a name = "maptextures"></a>
+## Map Textures
+Map Textures are texture objects based on a pixel map.
+```Python
+Texture()
+```
+Map textures can also be based on image textures.
+###### Pixmap:
+ * List of RGB tuples
+ * The pixel map of the texture
+```Python
+texture.pixmap = [(0, 0, 0), (10, 10, 10), (0, 0, 0), (10, 10, 10)]
+```
+
+<a name = "usingmaterials"></a>
+## Using Materials
+Materials can be assigned though meshes' material variable.
+```Python
+myMaterial = Material(color = (0, 10, 0), emmision = 10)
+Object(material = myMaterial)
+```
