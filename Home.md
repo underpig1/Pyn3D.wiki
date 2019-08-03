@@ -31,6 +31,10 @@
    * [Physics](#physics)
    * [Collisions and Colliders](#collisions)
 * [Mesh Tools](#meshtools)
+   * [Object Tools](#objecttools)
+   * [Face Tools](#facetools)
+   * [Vertex Tools](#vertextools)
+   * [Advanced Tools](#advancedtools)
 * [Particle Systems](#particles)
 * [Pyn Meshes](#pynmeshes)
    * [Open and Download](#opendownload)
@@ -489,7 +493,190 @@ if ui.hover:
 
 <a name = "physicsworld"></a>
 ## Physics World
-Physics Worlds are needed for object physics, as they determine the physics of the world
+Physics Worlds are needed for object physics, as they determine the physics of the world.
 ```Python
 PhysicsWorld(gravity, force)
+```
+###### Gravity:
+ * Float
+ * The gravity of the world
+```Python
+PhysicsWorld(gravity = 0.5)
+```
+###### Force:
+ * Vector3 tuple
+ * The force direction and power of the world
+```Python
+PhysicsWorld(force = (0, 10, 0))
+```
+
+<a name = "physics"></a>
+## Physics
+Physics can be applied to objects using the physic variable.
+```Python
+Object(physic = ["softbody", "gravity"])
+object.physic = ["softbody", "gravity"]
+```
+Some useful physics attributes:
+```Python
+"softbody" # adds softbody
+"gravity" # adds gravity for falling
+"collider" # adds a collider for collisions
+"bounce" # adds bounce for feathery objects or softbody objects
+"force" # adds force for moving objects
+"weight" # adds weight for heavy objects
+```
+Object physics depend on Physics Worlds.
+
+For an object's physics to work, the object's physics must be constantly updated through the use of the `physics()` function:
+```Python
+while True:
+     object.physics()
+```
+
+<a name = "collisions"></a>
+## Collisions and Colliders
+Collisions and Colliders can be used in object physics for colliding objects or other collisions. Colliders are a physics attribute that can be applied to objects. Two objects must have colliders in order for them to collide.
+```Python
+Object(physic = ["collider"])
+```
+To create other events when two objects collide, the `checkCollisions()` function checks the object's collisions with other objects, and returns a bool.
+```Python
+object.checkCollisions(otherObject)
+```
+
+<a name = "meshtools"></a>
+## Mesh Tools
+Mesh Tools are a collection of tools used for modifying meshes inside of Pyn. It can be used to create ocean meshes, animated meshes, mountain meshes, and house meshes. The Pyn Mesh Tools Library maximizes the usefulness of Pyn, and lets you create incredible creations with Pyn.
+```Python
+Mesh Tools Library
+```
+<a name = "objecttools"></a>
+### Object Tools
+#### Rotate
+```Python
+object.rotate(X, Y, Z)
+```
+#### Move
+```Python
+object.move(X, Y, Z)
+```
+#### Place
+```Python
+object.place(X, Y, Z)
+```
+#### Scale
+```Python
+object.scale(X, Y, Z)
+```
+<a name = "facetools"></a>
+### Face Tools
+#### Move Face
+```Python
+object.moveFace(face, X, Y, Z)
+```
+###### Face:
+ * Face index
+ * The face index of the face to move
+```Python
+object.moveFace(face = 0)
+```
+#### Rotate Face
+```Python
+object.rotateFace(face, X, Y, Z)
+```
+###### Face:
+ * Face index
+ * The face index of the face to rotate
+```Python
+object.rotateFace(face = 0)
+```
+#### Scale Face
+```Python
+object.scaleFace(face, X, Y, Z)
+```
+###### Face:
+ * Face index
+ * The face index of the face to scale
+```Python
+object.scaleFace(face = 0)
+```
+#### Extrude
+```Python
+object.extrude(face, X, Y, Z)
+```
+###### Face:
+ * Face index
+ * The face index of the face to extrude
+```Python
+object.extrude(face = 0)
+```
+#### Delete Face
+```Python
+object.deleteFace(face, X, Y, Z)
+```
+###### Face:
+ * Face index
+ * The face index of the face to delete
+```Python
+object.deleteFace(face = 0)
+```
+<a name = "vertextools"></a>
+### Vertex Tools
+#### Move Vertex
+```Python
+object.moveVertex(vert, X, Y, Z)
+```
+###### Vert:
+ * Vertex index
+ * The vertex index of the vertex to move
+```Python
+object.moveVertex(vert = 0)
+```
+<a name = "advancedtools"></a>
+### Advanced Tools
+#### Subdivide
+* Subdivides the face
+```Python
+object.subdivide(face)
+```
+###### Face:
+ * Face index
+ * The face index of the face to subdivide
+```Python
+object.subdivide(face = 0)
+```
+#### Pixelate
+* Pixelates the face
+```Python
+object.pixelate(face)
+```
+###### Face:
+ * Face index
+ * The face index of the face to pixelate
+```Python
+object.pixelate(face = 0)
+```
+#### Displace
+* Displaces the face
+```Python
+object.displace(face, amount, damping)
+```
+###### Face:
+ * Face index
+ * The face index of the face to displace
+```Python
+object.displace(face = 0)
+```
+###### Amount:
+ * Integer
+ * The amount to displace
+```Python
+object.displace(amount = 10)
+```
+###### Damping:
+ * Integer
+ * The amount to damp from the displacement
+```Python
+object.displace(damping = 100)
 ```
