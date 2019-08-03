@@ -701,7 +701,7 @@ ParticleSystem(pos = (0, 0, 0))
 ```
 ###### Spread:
  * Integer
- * The spread of the Particle System
+ * The spread of the particles in the Particle System
 ```Python
 ParticleSystem(spread = 10)
 ```
