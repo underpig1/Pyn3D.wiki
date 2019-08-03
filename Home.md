@@ -727,3 +727,25 @@ particles.step()
 ```Python
 particles.clear()
 ```
+
+<a name = "pynmeshes"></a>
+## Pyn Meshes
+Pyn Meshes are a specific file type, which can store mesh data and other properties of a mesh.
+```
+myMesh.pyn
+```
+<a name = "opendownload"></a>
+### Open and Download
+To open and download Pyn Meshes, use the `open()` and `download()` functions.
+```Python
+open(file)
+# open a Pyn Mesh through a .pyn file
+```
+```Python
+download(name, obj)
+# download a Pyn Mesh as the name and object
+```
+
+## Congratulations!
+#### You made it to the end of the documentation!
+###### [Now go try it yourself](https://github.com/underpig1/Pyn3D) or try a [project!]()
