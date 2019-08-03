@@ -680,3 +680,50 @@ object.displace(amount = 10)
 ```Python
 object.displace(damping = 100)
 ```
+
+<a name = "particles"></a>
+## Particle Systems
+Particle Systems create particles for smoke effects, explosions, and more.
+```Python
+ParticleSystem(obj, pos, spread, interval, movement)
+```
+###### Object:
+ * Object
+ * The object to clone for particles
+```Python
+ParticleSystem(obj = cube)
+```
+###### Position:
+ * Vector3 tuple
+ * The position of the Particle System
+```Python
+ParticleSystem(pos = (0, 0, 0))
+```
+###### Spread:
+ * Integer
+ * The spread of the Particle System
+```Python
+ParticleSystem(spread = 10)
+```
+###### Interval:
+ * Integer
+ * Wait between summoning of particles
+```Python
+ParticleSystem(interval = 10)
+```
+###### Movement:
+ * Integer
+ * Speed of particle movement
+```Python
+ParticleSystem(movement = 10)
+```
+###### Step:
+ * Updates the Particle System
+```Python
+particles.step()
+```
+###### Clear:
+ * Clears the particles in the Particle System
+```Python
+particles.clear()
+```
