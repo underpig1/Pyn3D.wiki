@@ -1,7 +1,4 @@
-```
-Pyn                                                                                      Python 3D Game Engine and Renderer
-```
-***
+### Pyn3D
 
 # Documentation
 #### Contents
@@ -16,6 +13,7 @@ Pyn                                                                             
    * [Meshes](#meshes)
    * [Polygons](#polygons)
    * [Custom Meshes](#customs)
+* [Light](#light)
 ***
 
 <a name = "intro"></a>
@@ -93,6 +91,32 @@ Mouse(lock = 1)
 ```Python
 Mouse(cursor = pygame.cursors.arrow)
 ```
+
+<a name = "window"></a>
+## Window
+The `window()` function updates the window to your specifications.
+```Python
+window(camera, background, light)
+```
+###### Camera:
+ * Camera object
+ * Camera perspective displayed in the window
+```Python
+window(camera = cam)
+```
+###### Background:
+ * RGB tuple
+ * Background color of the window
+```Python
+window(background = (255, 255, 255))
+```
+###### Light:
+ * Bool
+ * Determines whether the background color is affected by Light objects
+```Python
+window(light = True)
+```
+
 
 <a name = "camera"></a>
 ## Camera
