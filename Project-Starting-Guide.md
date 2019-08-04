@@ -143,7 +143,7 @@ cam = Camera(pos = (0, 0, -5))
 mouse = Mouse()
 # creates a camera and mouse object
 
-PhysicsWorld(gravity = 0.01, force = (0.01, 0, 0)
+PhysicsWorld(gravity = 0.01, force = (0.01, 0, 0))
 Light(pos = (0, 3, 0), strength = 10)
 # creates a light object
 
